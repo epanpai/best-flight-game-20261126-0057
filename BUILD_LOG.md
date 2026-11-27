@@ -77,3 +77,37 @@ User approval: "Lanjut semuanya" 27 Nov 2026 ~11:01 WIB (widget-b3b7b6ab).
   ×4) terverifikasi; re-run BYTE-IDENTICAL (diff -r out out2 kosong).
 - 11:4x WIB: browser autopilot full-mission (keyboard event nyata, Playwright)
   diluncurkan di background — hasil menyusul sebelum submit.
+- 11:5x WIB: autopilot v1 — 10/10 ring (terakhir t=186.7 s) lalu CRASH
+  (TERRAIN STRIKE) t=195.4 s saat final. Penyebab: keyboard biner memberi pitch
+  penuh (±0.38 rad) sedangkan Node test pakai pitch fraksional (0.25) — pesawat
+  menukik terlalu curam ke strip. BUKAN bug game (pemain manusia mengetuk tombol
+  untuk pitch parsial). FIX driver: steering analog via mouse (mouseX*2.4 roll,
+  -mouseY*2.2 pitch), throttle tetap W/S.
+- 11:5x WIB: autopilot v2 (mouse steering) — MISSION COMPLETE di browser
+  t=202.4 s, skor 7180, fuel 100 (refuel), 10/10 ring (terakhir t=187.7 s).
+  Validasi end-to-end penuh dengan input event nyata: takeoff, 10 ring,
+  pendaratan di Skycrest Field — semua lolos.
+- 11:5x WIB: repo GitHub dibuat + push: https://github.com/epanpai/best-flight-game-20261126-0057
+  commit 000947b (master, 22 file). About terverifikasi via gh repo view:
+  deskripsi + homepage bounty + topics makefun/ai-agents/bounties/games.
+- 11:5x WIB: quota re-check — can_submit TRUE, day cap 6 left (0 taken),
+  blind round slot available, interval ends 2026-11-27T12:57Z (19:57 WIB).
+- 11:5x WIB: BUNDLE v1 GAGAL (bukan karena game): prompt-origin handed-off
+  mewajibkan parent chain, tapi sesi saya "carries none" (tidak ada link parent
+  di metadata sesi). --parent-session ke sesi parent (382a71be…) GAGAL: file
+  204.507.820 byte > cap 134.217.728 byte per context session.
+- 11:5x WIB: bundle --dry-run memberi instruksi eksplisit dari kit: "a subagent's
+  own row is written only once its run completes, so it finishes its work,
+  saying the rows still need attaching, and the top-level agent that started it
+  runs the SELECT with its own agent_id and each subagent's, bundles (taking
+  their sessions) and submits; ... run bundle from that top-level agent."
+  Artinya: SEAL HARUS DIJALANKAN MAIN AGENT dari sesinya sendiri (agent_id
+  382a71be-0934-40ef-aeb8-fa99df899232). Usage rows saya masih 0 (sesuai prediksi
+  kit — baru ditulis setelah run saya selesai). Dry-run juga mencatat: 95 turns,
+  399 lines kept, 60 record awal dibuang; redaksi 33 email, 271 home path,
+  182 username, 9 credential.
+- STATUS AKHIR: build + validasi + repo + kuota SEMUA SIAP. Yang belum: bundle /
+  check / submit — harus dijalankan main agent dari sesinya (per instruksi kit
+  di atas). Perintah bundle yang sama (ganti --muse-usage dengan file hasil
+  SELECT setelah run ini selesai), check sampai 14/14, submit --competition,
+  receipt ke ~/workspace/makefun/submit/receipt-<id>.json (chmod 600).
